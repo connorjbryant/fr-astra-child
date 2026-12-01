@@ -1,17 +1,37 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+?>
 <!DOCTYPE html>
+<?php astra_html_before(); ?>
 <html <?php language_attributes(); ?>>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="profile" href="http://gmpg.org/xfn/11">
-    <?php wp_head(); ?>
+<?php astra_head_top(); ?>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="profile" href="https://gmpg.org/xfn/11">
+<?php wp_head(); ?>
+<noscript>
+    <style>
+        .masthead .header-ajax-search,
+        .masthead .mobile-search-toggle {
+            display: none !important;
+        }
+        .masthead .header-search-panel,
+        .masthead .header-fallback-search {
+            display: block !important;
+        }
+    </style>
+</noscript>
+<?php astra_head_bottom(); ?>
 </head>
-
-<body <?php body_class(); ?>>
+<body <?php astra_schema_body(); ?> <?php body_class(); ?>>
+<?php astra_body_top(); ?>
 <?php wp_body_open(); ?>
-
-<div class="site-container" id="top">
-
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'astra' ); ?></a>
+<div id="page" class="hfeed site">
+<?php astra_header_before(); ?>
     <header class="masthead">
 
         <div class="masthead-top">
@@ -32,9 +52,14 @@
             <!-- Logo -->
             <div class="logo-panel">
                 <a href="<?php echo esc_url(home_url('/')); ?>">
-                    <img
-                        alt="Flex Rock UTV Performance"
-                        src="/wp-content/uploads/2026/11/blue-FlexRockUTVPerformance-logo-no-mountain-scaled.png">
+                    <?php
+                    $logo_id = get_theme_mod( 'custom_logo' );
+                    if ( $logo_id ) {
+                        echo wp_get_attachment_image( $logo_id, 'full', false, array( 'alt' => 'Flex Rock UTV Performance' ) );
+                    } else {
+                        echo esc_html( get_bloginfo( 'name' ) );
+                    }
+                    ?>
                 </a>
             </div>
 
@@ -69,7 +94,29 @@
                         </button>
 
                         <div class="header-search-panel">
-                            <?php echo do_shortcode('[fibosearch layout="classic" mobile_overlay="0"]'); ?>
+
+                            <div class="header-ajax-search">
+                                <?php echo do_shortcode('[fibosearch layout="classic" mobile_overlay="0"]'); ?>
+                            </div>
+
+                            <div class="header-fallback-search">
+                                <form role="search" method="get" class="woocommerce-product-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+                                    <label class="screen-reader-text" for="woocommerce-product-search-field-fallback">
+                                        <?php esc_html_e( 'Search for:', 'woocommerce' ); ?>
+                                    </label>
+                                    <input type="search"
+                                        id="woocommerce-product-search-field-fallback"
+                                        class="search-field"
+                                        placeholder="<?php echo esc_attr__( 'Search products&hellip;', 'woocommerce' ); ?>"
+                                        value="<?php echo get_search_query(); ?>"
+                                        name="s" />
+                                    <button type="submit" value="<?php echo esc_attr_x( 'Search', 'submit button', 'woocommerce' ); ?>">
+                                        <?php echo esc_html_x( 'Search', 'submit button', 'woocommerce' ); ?>
+                                    </button>
+                                    <input type="hidden" name="post_type" value="product" />
+                                </form>
+                            </div>
+
                         </div>
 
                     </div>
@@ -116,7 +163,7 @@
             class="main-nav"
             aria-label="Primary navigation">
 
-            <div class="nav-inner page-width">
+            <div class="nav-inner">
 
                 <?php
                 wp_nav_menu([
@@ -141,3 +188,8 @@
         </nav>
 
     </header>
+<?php astra_header_after(); ?>
+<?php astra_content_before(); ?>
+<div id="content" class="site-content">
+    <div class="ast-container">
+        <?php astra_content_top(); ?>

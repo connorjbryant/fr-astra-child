@@ -2104,7 +2104,7 @@ body.has-frp-announce #masthead {
 /* Prevent horizontal spill */
 html,
 body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 /* Desktop: keep nav on one line */

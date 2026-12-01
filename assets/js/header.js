@@ -356,4 +356,13 @@ jQuery(function ($) {
 
     });
 
+    /* Enable enhanced header functionality */
+    $header.addClass('frp-header-js');
+
+    /* Switch to FiboSearch when its form is available */
+    if ($header.find('.header-ajax-search .dgwt-wcas-search-input').length) {
+        $header.find('.header-ajax-search').prop('hidden', false);
+        $header.find('.header-fallback-search').prop('hidden', true);
+    }
+
 });

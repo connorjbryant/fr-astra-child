@@ -1,23 +1,14 @@
 /* Flex Rock Performance — Header */
 :root {
-    --red: #e30b17;
     --ink: #101317;
     --muted: #6d7379;
     --line: #dde1e4;
     --soft: #f4f6f7;
-    --width: 1320px;
-    --gutter: 64px;
-}
-.page-width {
-    width: 1268px;
-    max-width: 100%;
-    margin-inline: auto;
-    box-sizing: border-box;
 }
 
-/* Fixed + full-width header so content stays centered */
+/* Sticky header stays in document flow. */
 .masthead {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -26,11 +17,6 @@
     background: white;
 }
 
-/* Push page content down so it isn't hidden under the fixed header.
-   Adjust this value to match your actual header height. */
-body {
-    padding-top: 180px;
-}
 .masthead *, .masthead *::before, .masthead *::after {
     box-sizing: border-box;
 }
@@ -38,7 +24,7 @@ body {
     position: relative;
     display: flex;
     align-items: stretch;
-    width: 1268px;
+    width: var(--container-max-width, 1268px);
     max-width: 100%;
     margin-inline: auto;
     min-height: 120px;
@@ -82,7 +68,7 @@ body {
 .logo-panel::before {
     right: -51px;
     width: 34px;
-    background: var(--red);
+    background: var(--e-global-color-b48a944, #FC0F17);
     z-index: 2;
 }
 .logo-panel a {
@@ -114,7 +100,7 @@ body {
 .promo-row {
     position: relative;
     min-height: 34px;
-    background: var(--red);
+    background: var(--e-global-color-b48a944, #FC0F17);
     color: white;
     display: flex;
     align-items: center;
@@ -132,7 +118,7 @@ body {
     right: -22px;
     width: 22px;
     height: 100%;
-    background: var(--red);
+    background: var(--e-global-color-b48a944, #FC0F17);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .promo-row a { color: white; text-decoration: underline; }
@@ -193,7 +179,7 @@ body {
     height: 100% !important;
     width: 48px !important;
     min-width: 48px !important;
-    background: var(--red) !important;
+    background: var(--e-global-color-b48a944, #FC0F17) !important;
     border: none !important;
     border-radius: 0 !important;
     display: flex !important;
@@ -206,6 +192,7 @@ body {
 }
 .masthead .dgwt-wcas-search-submit:hover {
     background: #c70a14 !important;
+    background: color-mix(in srgb, var(--e-global-color-b48a944, #FC0F17) 88%, black) !important;
 }
 .masthead .dgwt-wcas-search-submit::before {
     display: none !important;
@@ -286,7 +273,7 @@ body {
     height: 17px;
     padding-inline: 3px;
     border-radius: 20px;
-    background: var(--red);
+    background: var(--e-global-color-b48a944, #FC0F17);
     color: white;
     font-size: 9px;
     font-style: normal;
@@ -324,7 +311,7 @@ body {
 /* WordPress navigation */
 .masthead .main-nav { background: var(--ink); }
 .masthead .nav-inner {
-    width: min(1268px, calc(100% - 48px));
+    width: min(var(--container-max-width, 1268px), calc(100% - 48px));
     margin-inline: auto;
     padding: 0;
 }
@@ -366,15 +353,18 @@ body {
     left: 0;
     min-width: 230px;
     background: var(--ink);
-    border-top: 2px solid var(--red);
+    border-top: 2px solid var(--e-global-color-b48a944, #FC0F17);
     box-shadow: 0 12px 24px rgba(0,0,0,.25);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
+
     transition: opacity .2s, visibility .2s, transform .2s;
     z-index: 100;
 }
-.masthead .frp-nav-menu li.submenu-open > .sub-menu {
+.masthead.frp-header-js .frp-nav-menu .sub-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+}
+.masthead.frp-header-js .frp-nav-menu li.submenu-open > .sub-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -444,6 +434,71 @@ body {
     outline-offset: -2px;
 }
 
+/* Search visibility */
+.masthead .header-ajax-search {
+    display: none !important;
+}
+
+.masthead .header-fallback-search {
+    display: block;
+}
+
+.masthead.frp-header-js .header-ajax-search {
+    display: block !important;
+}
+
+.masthead.frp-header-js .header-fallback-search {
+    display: none !important;
+}
+
+/* Keep search accessible without JavaScript */
+.masthead:not(.frp-header-js) .mobile-search-toggle {
+    display: none !important;
+}
+
+.masthead:not(.frp-header-js) .header-search-panel {
+    display: block !important;
+}
+
+/* Non-JavaScript product search */
+.header-fallback-search .woocommerce-product-search {
+    display: flex;
+    width: 100%;
+    margin: 0;
+}
+
+.header-fallback-search .search-field {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: #101317;
+    color: #fff;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 14px;
+}
+
+.header-fallback-search .search-field::placeholder {
+    color: #aaa;
+}
+
+.header-fallback-search button {
+    background: var(--e-global-color-b48a944, #FC0F17);
+    color: #fff;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.header-fallback-search button:hover {
+    background: color-mix(
+        in srgb,
+        var(--e-global-color-b48a944, #FC0F17) 88%,
+        black
+    );
+}
+
 /* Desktop navigation: hover, active page and alignment */
 
 @media (min-width: 981px) {
@@ -475,7 +530,7 @@ body {
         position: absolute;
         inset: auto 0 0;
         height: 3px;
-        background: var(--red);
+        background: var(--e-global-color-b48a944, #FC0F17);
         pointer-events: none;
     }
 }
@@ -526,7 +581,7 @@ body {
     .masthead .promo-row::after {
         display: none;
     }
-    .masthead .menu-toggle {
+    .masthead.frp-header-js .menu-toggle {
         display: flex;
         grid-column: 1;
         grid-row: 2;
@@ -570,7 +625,7 @@ body {
         margin: 0;
         justify-self: end;
     }
-    .masthead .mobile-search-toggle {
+    .masthead.frp-header-js .mobile-search-toggle {
         display: grid;
         place-items: center;
         width: 44px;
@@ -594,7 +649,7 @@ body {
         stroke: currentColor;
         stroke-width: 1.8;
     }
-    .masthead .header-search-panel {
+    .masthead.frp-header-js .header-search-panel {
         display: none;
         position: absolute;
         top: 100%;
@@ -634,8 +689,8 @@ body {
         right: 4px;
     }
     /* Navigation */
+    .masthead.frp-header-js .main-nav { display: none; }
     .masthead .main-nav {
-        display: none;
         position: relative;
         width: 100%;
         height: auto;
@@ -672,11 +727,16 @@ body {
     .masthead .frp-nav-menu > .current-menu-item > a,
     .masthead .frp-nav-menu > .current-menu-ancestor > a {
         background: #303236;
-        border-left-color: var(--red);
+        border-left-color: var(--e-global-color-b48a944, #FC0F17);
+    }
+    .masthead.frp-header-js .frp-nav-menu .sub-menu {
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
     }
     .masthead .frp-nav-menu .sub-menu,
     .masthead .frp-nav-menu .sub-menu .sub-menu {
-        display: none;
         position: static;
         min-width: 0;
         width: 100%;
@@ -709,7 +769,7 @@ body {
         min-height: 50px;
         margin-top: 20px;
         padding: 12px 20px;
-        background: var(--red);
+        background: var(--e-global-color-b48a944, #FC0F17);
         color: white;
         font-size: 13px;
         font-weight: 800;
@@ -718,43 +778,27 @@ body {
         text-decoration: none;
         clip-path: polygon(0 20%, 7% 0, 100% 0, 100% 80%, 93% 100%, 0 100%);
     }
-    /* Extra safety for product images / galleries that often overflow */
-    .single-product .woocommerce-product-gallery,
-    .single-product .woocommerce-product-gallery__wrapper,
-    .single-product .product img,
-    .woocommerce img,
-    .woocommerce-page img {
-        max-width: 100% !important;
-        height: auto !important;
-    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
     .masthead *, .masthead *::before, .masthead *::after { transition: none; }
 }
 
-/* WooCommerce page layout */
-:is(.woocommerce-page, .woocommerce, .single-product, .tax-product_cat, .tax-product_tag, .post-type-archive-product) :is(.site-content, .ast-container),
-:is(.woocommerce-page, .woocommerce, .single-product, .tax-product_cat, .tax-product_tag) #primary,
-.single-product .woocommerce {
-    max-width: 1268px !important;
-    width: 100% !important;
-    margin-inline: auto !important;
-    box-sizing: border-box;
-}
-:is(.woocommerce-page, .single-product, .tax-product_cat, .tax-product_tag, .post-type-archive-product) .ast-container {
-    padding-inline: 20px;
-}
 
-@media (max-width: 980px) {
-    :is(.woocommerce-page, .woocommerce, .single-product, .tax-product_cat, .tax-product_tag, .post-type-archive-product) :is(.site-content, .ast-container),
-    :is(.woocommerce-page, .woocommerce, .single-product, .tax-product_cat, .tax-product_tag) #primary,
-    .single-product :is(.woocommerce, .product) {
-        max-width: 100% !important;
-        width: 100% !important;
-        margin-inline: 0 !important;
-        padding-inline: 16px !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-    }
+/* Without JavaScript, show the full navigation in normal flow. */
+@media (min-width: 981px) {
+    .masthead:not(.frp-header-js) { position: relative; }
+    .masthead:not(.frp-header-js) .frp-nav-menu { flex-wrap: wrap; }
+    .masthead:not(.frp-header-js) .frp-nav-menu .sub-menu { position: static; min-width: 0; }
+    .masthead:not(.frp-header-js) .frp-nav-menu > .menu-item-has-children { grid-template-rows: auto auto; }
 }
+@media (max-width: 980px) {
+    .masthead:not(.frp-header-js) { position: relative; }
+    .masthead:not(.frp-header-js) .product-search { grid-column: 1 / -1; grid-row: 3; width: 100%; max-width: none; height: auto; }
+    .masthead:not(.frp-header-js) .header-search-panel { display: block; }
+    .masthead.frp-header-js .frp-nav-menu li.submenu-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+}
+body.admin-bar .masthead { top: 32px; }
+@media (max-width: 782px) { body.admin-bar .masthead { top: 46px; } }
+@media (max-width: 600px) { body.admin-bar .masthead { top: 0; } }
