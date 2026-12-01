@@ -436,15 +436,24 @@
 
 /* Search visibility */
 .masthead .header-ajax-search {
-    display: none !important;
+    display: block !important;
+    visibility: hidden;
+    position: absolute;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.masthead.frp-header-js .header-ajax-search {
+    visibility: visible;
+    position: static;
+    pointer-events: auto;
+    height: auto;
+    overflow: visible;
 }
 
 .masthead .header-fallback-search {
     display: block;
-}
-
-.masthead.frp-header-js .header-ajax-search {
-    display: block !important;
 }
 
 .masthead.frp-header-js .header-fallback-search {
@@ -458,6 +467,11 @@
 
 .masthead:not(.frp-header-js) .header-search-panel {
     display: block !important;
+}
+
+.masthead:not(.frp-header-js) .header-ajax-search {
+    display: none !important;
+    visibility: hidden;
 }
 
 /* Non-JavaScript product search */
