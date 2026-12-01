@@ -4,17 +4,33 @@
     --muted: #6d7379;
     --line: #dde1e4;
     --soft: #f4f6f7;
+    --frp-header-height: 0px;
+    --frp-admin-offset: 0px;
 }
 
-/* Sticky header stays in document flow. */
+/* Keep header in flow until JavaScript initializes. */
 .masthead {
-    position: sticky;
+    position: relative;
     top: 0;
     left: 0;
     right: 0;
     width: 100%;
     z-index: 9999;
     background: white;
+}
+
+/* Fixed header and automatic page spacing */
+.masthead.frp-header-js {
+    position: fixed;
+    top: var(--frp-admin-offset);
+}
+
+#page {
+    padding-top: var(--frp-header-height);
+}
+
+html {
+    scroll-padding-top: calc(var(--frp-header-height) + var(--frp-admin-offset) + 16px);
 }
 
 .masthead *, .masthead *::before, .masthead *::after {
@@ -434,83 +450,67 @@
     outline-offset: -2px;
 }
 
-/* Search visibility */
-.masthead .header-ajax-search {
-    display: block !important;
-    visibility: hidden;
-    position: absolute;
-    pointer-events: none;
-    height: 0;
-    overflow: hidden;
-}
+/* Search visibility progressive enhancement */
 
-.masthead.frp-header-js .header-ajax-search {
-    visibility: visible;
-    position: static;
-    pointer-events: auto;
-    height: auto;
-    overflow: visible;
+.masthead .header-ajax-search {
+    display: none;
 }
 
 .masthead .header-fallback-search {
     display: block;
 }
 
-.masthead.frp-header-js .header-fallback-search {
-    display: none !important;
+/* Switch to FiboSearch when available */
+.masthead.frp-search-ready .header-ajax-search {
+    display: block;
 }
 
-/* Keep search accessible without JavaScript */
-.masthead:not(.frp-header-js) .mobile-search-toggle {
-    display: none !important;
-}
-
-.masthead:not(.frp-header-js) .header-search-panel {
-    display: block !important;
-}
-
-.masthead:not(.frp-header-js) .header-ajax-search {
-    display: none !important;
-    visibility: hidden;
+.masthead.frp-search-ready .header-fallback-search {
+    display: none;
 }
 
 /* Non-JavaScript product search */
-.header-fallback-search .woocommerce-product-search {
+
+.masthead .header-fallback-search .woocommerce-product-search {
     display: flex;
     width: 100%;
+    height: 46px;
     margin: 0;
 }
 
-.header-fallback-search .search-field {
+.masthead .header-fallback-search input.search-field {
     flex: 1;
     min-width: 0;
     width: 100%;
-    background: #101317;
+    height: 100%;
+    background: var(--ink);
     color: #fff;
-    border: 0;
+    border: 1px solid #3a3f45;
     border-radius: 0;
-    padding: 10px 14px;
+    padding: 0 16px;
+    font-size: 14px;
+    box-shadow: none;
 }
 
-.header-fallback-search .search-field::placeholder {
-    color: #aaa;
+.masthead .header-fallback-search input.search-field::placeholder {
+    color: #8a9096;
+    opacity: 1;
 }
 
-.header-fallback-search button {
+.masthead .header-fallback-search button {
     background: var(--e-global-color-b48a944, #FC0F17);
     color: #fff;
     border: 0;
     border-radius: 0;
-    padding: 10px 16px;
+    padding: 0 16px;
+    height: 100%;
+    margin: 0;
     cursor: pointer;
+    box-shadow: none;
 }
 
-.header-fallback-search button:hover {
-    background: color-mix(
-        in srgb,
-        var(--e-global-color-b48a944, #FC0F17) 88%,
-        black
-    );
+.masthead .header-fallback-search button:hover {
+    background: #c70a14;
 }
 
 /* Desktop navigation: hover, active page and alignment */
@@ -703,7 +703,16 @@
         right: 4px;
     }
     /* Navigation */
-    .masthead.frp-header-js .main-nav { display: none; }
+    .masthead.frp-header-js .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        max-height: calc(100vh - var(--frp-header-height) - var(--frp-admin-offset));
+        max-height: calc(100dvh - var(--frp-header-height) - var(--frp-admin-offset));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
     .masthead .main-nav {
         position: relative;
         width: 100%;
@@ -800,19 +809,56 @@
 }
 
 
-/* Without JavaScript, show the full navigation in normal flow. */
+/* Without JavaScript, show the full navigation */
+
 @media (min-width: 981px) {
-    .masthead:not(.frp-header-js) { position: relative; }
-    .masthead:not(.frp-header-js) .frp-nav-menu { flex-wrap: wrap; }
-    .masthead:not(.frp-header-js) .frp-nav-menu .sub-menu { position: static; min-width: 0; }
-    .masthead:not(.frp-header-js) .frp-nav-menu > .menu-item-has-children { grid-template-rows: auto auto; }
+    .masthead:not(.frp-header-js) .frp-nav-menu {
+        flex-wrap: wrap;
+    }
+
+    .masthead:not(.frp-header-js) .frp-nav-menu .sub-menu {
+        position: static;
+        min-width: 0;
+    }
+
+    .masthead:not(.frp-header-js) .frp-nav-menu > .menu-item-has-children {
+        grid-template-rows: auto auto;
+    }
 }
+
 @media (max-width: 980px) {
-    .masthead:not(.frp-header-js) { position: relative; }
-    .masthead:not(.frp-header-js) .product-search { grid-column: 1 / -1; grid-row: 3; width: 100%; max-width: none; height: auto; }
-    .masthead:not(.frp-header-js) .header-search-panel { display: block; }
-    .masthead.frp-header-js .frp-nav-menu li.submenu-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+    .masthead:not(.frp-header-js) .product-search {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        width: 100%;
+        max-width: none;
+        height: auto;
+    }
+
+    .masthead:not(.frp-header-js) .header-search-panel {
+        display: block;
+    }
+
+    .masthead.frp-header-js .frp-nav-menu li.submenu-open > .sub-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
 }
-body.admin-bar .masthead { top: 32px; }
-@media (max-width: 782px) { body.admin-bar .masthead { top: 46px; } }
-@media (max-width: 600px) { body.admin-bar .masthead { top: 0; } }
+
+/* WordPress admin bar offsets */
+html:has(body.admin-bar) {
+    --frp-admin-offset: 32px;
+}
+
+@media (max-width: 782px) {
+    html:has(body.admin-bar) {
+        --frp-admin-offset: 46px;
+    }
+}
+
+@media (max-width: 600px) {
+    html:has(body.admin-bar) {
+        --frp-admin-offset: 0px;
+    }
+}

@@ -1,10 +1,14 @@
 jQuery(function ($) {
 
     const $header = $('.masthead');
+
+    if (!$header.length) return;
+
     const $nav = $header.find('#primary-navigation');
     const $toggle = $header.find('.menu-toggle');
     const $searchToggle = $header.find('.mobile-search-toggle');
     const $searchPanel = $header.find('.header-search-panel');
+    const $ajaxSearch = $header.find('.header-ajax-search');
 
     const mobile = window.matchMedia('(max-width: 980px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,6 +17,47 @@ jQuery(function ($) {
 
     function duration(ms) {
         return reducedMotion.matches ? 0 : ms;
+    }
+
+
+    /* Automatically reserve space for the fixed header */
+
+    function updateHeaderHeight() {
+
+        const height = $header[0].getBoundingClientRect().height;
+
+        document.documentElement.style.setProperty(
+            '--frp-header-height',
+            height + 'px'
+        );
+
+    }
+
+
+    /* Initialize FiboSearch */
+
+    function initSearch() {
+
+        const available = $ajaxSearch
+            .find('.dgwt-wcas-search-input').length > 0;
+
+        $header.toggleClass('frp-search-ready', available);
+
+    }
+
+    initSearch();
+
+    /* Detect dynamically inserted FiboSearch markup */
+
+    if ($ajaxSearch.length && typeof MutationObserver !== 'undefined') {
+
+        const searchObserver = new MutationObserver(initSearch);
+
+        searchObserver.observe($ajaxSearch[0], {
+            childList: true,
+            subtree: true
+        });
+
     }
 
 
@@ -100,7 +145,7 @@ jQuery(function ($) {
             $searchPanel.stop(true, true).slideDown(duration(200), function () {
 
                 $searchPanel
-                    .find('.dgwt-wcas-search-input')
+                    .find('input[type="search"]:visible')
                     .trigger('focus');
 
             });
@@ -108,7 +153,7 @@ jQuery(function ($) {
         } else {
 
             $searchPanel
-                .find('.dgwt-wcas-search-input')
+                .find('input[type="search"]:visible')
                 .trigger('blur');
 
             $searchPanel.stop(true, true).slideUp(duration(200));
@@ -199,6 +244,7 @@ jQuery(function ($) {
         }
 
     });
+
 
     /* Desktop dropdown hover */
 
@@ -328,41 +374,67 @@ jQuery(function ($) {
 
     $(window).on('resize', function () {
 
-        if (mobile.matches === wasMobile) {
-            return;
+        if (mobile.matches !== wasMobile) {
+
+            wasMobile = mobile.matches;
+
+            $nav.stop(true, true)
+                .removeClass('is-open')
+                .removeAttr('style');
+
+            $toggle
+                .removeClass('is-open')
+                .attr('aria-expanded', 'false')
+                .attr('aria-label', 'Open menu');
+
+            $searchPanel
+                .stop(true, true)
+                .removeAttr('style');
+
+            $searchToggle
+                .removeClass('is-open')
+                .attr('aria-expanded', 'false')
+                .attr('aria-label', 'Search products');
+
+            resetSubmenus();
+
         }
 
-        wasMobile = mobile.matches;
+        /* Recalculate header height on resize */
 
-        $nav.stop(true, true)
-            .removeClass('is-open')
-            .removeAttr('style');
-
-        $toggle
-            .removeClass('is-open')
-            .attr('aria-expanded', 'false')
-            .attr('aria-label', 'Open menu');
-
-        $searchPanel
-            .stop(true, true)
-            .removeAttr('style');
-
-        $searchToggle
-            .removeClass('is-open')
-            .attr('aria-expanded', 'false')
-            .attr('aria-label', 'Search products');
-
-        resetSubmenus();
+        updateHeaderHeight();
 
     });
 
+
     /* Enable enhanced header functionality */
+
     $header.addClass('frp-header-js');
 
-    /* Switch to FiboSearch when its form is available */
-    if ($header.find('.header-ajax-search .dgwt-wcas-search-input').length) {
-        $header.find('.header-ajax-search').prop('hidden', false);
-        $header.find('.header-fallback-search').prop('hidden', true);
+
+    /* Calculate initial header height */
+
+    updateHeaderHeight();
+
+
+    /* Automatically detect changes to header height */
+
+    if (typeof ResizeObserver !== 'undefined') {
+
+        const headerObserver = new ResizeObserver(updateHeaderHeight);
+
+        headerObserver.observe($header[0]);
+
     }
+
+
+    /* Recalculate after all page resources have loaded */
+
+    $(window).on('load', function () {
+
+        initSearch();
+        updateHeaderHeight();
+
+    });
 
 });
