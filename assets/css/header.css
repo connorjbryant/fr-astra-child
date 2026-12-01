@@ -372,7 +372,6 @@ html {
     white-space: nowrap;
 }
 
-
 /* Desktop dropdowns */
 .masthead .frp-nav-menu .sub-menu {
     position: absolute;
@@ -385,8 +384,6 @@ html {
 
     transition: opacity .2s, visibility .2s, transform .2s;
     z-index: 100;
-}
-.masthead.frp-header-js .frp-nav-menu .sub-menu {
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
@@ -461,22 +458,12 @@ html {
     outline-offset: -2px;
 }
 
-/* Search visibility progressive enhancement */
-
+/* Search visibility */
 .masthead .header-ajax-search {
-    display: none;
+    display: block;
 }
 
 .masthead .header-fallback-search {
-    display: block;
-}
-
-/* Switch to FiboSearch when available */
-.masthead.frp-search-ready .header-ajax-search {
-    display: block;
-}
-
-.masthead.frp-search-ready .header-fallback-search {
     display: none;
 }
 
@@ -606,7 +593,7 @@ html {
     .masthead .promo-row::after {
         display: none;
     }
-    .masthead.frp-header-js .menu-toggle {
+    .masthead .menu-toggle {
         display: flex;
         grid-column: 1;
         grid-row: 2;
@@ -650,7 +637,7 @@ html {
         margin: 0;
         justify-self: end;
     }
-    .masthead.frp-header-js .mobile-search-toggle {
+    .masthead .mobile-search-toggle {
         display: grid;
         place-items: center;
         width: 44px;
@@ -674,7 +661,7 @@ html {
         stroke: currentColor;
         stroke-width: 1.8;
     }
-    .masthead.frp-header-js .header-search-panel {
+    .masthead .header-search-panel {
         display: none;
         position: absolute;
         top: 100%;
@@ -714,7 +701,7 @@ html {
         right: 4px;
     }
     /* Navigation */
-    .masthead.frp-header-js .main-nav {
+    .masthead .main-nav {
         display: none;
         position: absolute;
         top: 100%;
@@ -723,13 +710,10 @@ html {
         max-height: calc(100dvh - var(--frp-header-height) - var(--frp-admin-offset));
         overflow-y: auto;
         overscroll-behavior: contain;
-    }
-    .masthead .main-nav {
-        position: relative;
         width: 100%;
         height: auto;
-        background: var(--ink);
     }
+
     .masthead .nav-inner {
         width: 100%;
         max-width: none;
@@ -763,14 +747,9 @@ html {
         background: #303236;
         border-left-color: var(--e-global-color-b48a944, #FC0F17);
     }
-    .masthead.frp-header-js .frp-nav-menu .sub-menu {
-        display: none;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
     .masthead .frp-nav-menu .sub-menu,
     .masthead .frp-nav-menu .sub-menu .sub-menu {
+        display: none;
         position: static;
         min-width: 0;
         width: 100%;
@@ -819,26 +798,45 @@ html {
     .masthead *, .masthead *::before, .masthead *::after { transition: none; }
 }
 
+/* Fallback only when the browser reports scripting is disabled */
+@media (scripting: none) {
+    .masthead .header-ajax-search {
+        display: none;
+    }
 
-/* Without JavaScript, show the full navigation */
+    .masthead .header-fallback-search {
+        display: block;
+    }
 
-@media (min-width: 981px) {
-    .masthead:not(.frp-header-js) .frp-nav-menu {
+    .masthead .menu-toggle,
+    .masthead .mobile-search-toggle,
+    .masthead .submenu-toggle {
+        display: none;
+    }
+
+    .masthead .frp-nav-menu .sub-menu,
+    .masthead .frp-nav-menu .sub-menu .sub-menu {
+        display: block;
+        position: static;
+        min-width: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+}
+
+@media (scripting: none) and (min-width: 981px) {
+    .masthead .frp-nav-menu {
         flex-wrap: wrap;
     }
 
-    .masthead:not(.frp-header-js) .frp-nav-menu .sub-menu {
-        position: static;
-        min-width: 0;
-    }
-
-    .masthead:not(.frp-header-js) .frp-nav-menu > .menu-item-has-children {
+    .masthead .frp-nav-menu > .menu-item-has-children {
         grid-template-rows: auto auto;
     }
 }
 
-@media (max-width: 980px) {
-    .masthead:not(.frp-header-js) .product-search {
+@media (scripting: none) and (max-width: 980px) {
+    .masthead .product-search {
         grid-column: 1 / -1;
         grid-row: 3;
         width: 100%;
@@ -846,14 +844,19 @@ html {
         height: auto;
     }
 
-    .masthead:not(.frp-header-js) .header-search-panel {
+    .masthead .header-search-panel {
         display: block;
+        position: static;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
     }
 
-    .masthead.frp-header-js .frp-nav-menu li.submenu-open > .sub-menu {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
+    .masthead .main-nav {
+        display: block;
+        position: relative;
+        max-height: none;
+        overflow: visible;
     }
 }
 
