@@ -168,7 +168,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">
 
                     My Account
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true"><i class="fas fa-external-link-alt"></i></span>
 
                 </a>
 
