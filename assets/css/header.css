@@ -6,6 +6,7 @@
     --soft: #f4f6f7;
     --frp-header-height: 0px;
     --frp-admin-offset: 0px;
+    --frp-header-font: 'Oxanium', sans-serif;
 }
 
 /* Keep header in flow until JavaScript initializes. */
@@ -17,6 +18,14 @@
     width: 100%;
     z-index: 9999;
     background: white;
+    font-family: var(--frp-header-font);
+}
+
+/* Consistent header typography */
+.masthead a,
+.masthead button,
+.masthead input {
+    font-family: inherit;
 }
 
 /* Fixed header and automatic page spacing */
@@ -173,7 +182,8 @@ html {
     border: 1px solid #3a3f45 !important;
     border-radius: 0 !important;
     color: #ffffff !important;
-    font-size: 14px !important;
+    font-family: var(--frp-header-font) !important;
+    font-size: 1rem !important;
     box-shadow: none !important;
     padding-left: 16px !important;
     padding-right: 56px !important;
@@ -231,6 +241,7 @@ html {
     z-index: 9999999 !important;
     background: #ffffff !important;
     color: #101317 !important;
+    font-family: var(--frp-header-font);
     border: 1px solid #dde1e4 !important;
     box-shadow: 0 8px 24px rgba(0,0,0,.15) !important;
     max-width: min(560px, calc(100vw - 40px)) !important;
@@ -350,7 +361,7 @@ html {
     align-items: center;
     text-decoration: none;
     color: white;
-    font-size: 13px;
+    font-size: 1rem;
     font-weight: 800;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -387,7 +398,7 @@ html {
 }
 .masthead .frp-nav-menu .sub-menu a {
     padding: 14px 18px;
-    font-size: 12px;
+    font-size: 1rem;
     border-bottom: 1px solid #292d32;
 }
 .masthead .frp-nav-menu .sub-menu a:hover { background: #24282d; }
@@ -488,7 +499,7 @@ html {
     border: 1px solid #3a3f45;
     border-radius: 0;
     padding: 0 16px;
-    font-size: 14px;
+    font-size: 1rem;
     box-shadow: none;
 }
 
@@ -559,7 +570,7 @@ html {
     .logo-panel::before { right: -46px; }
     .masthead-right { padding-left: 48px; }
     .masthead .frp-nav-menu { gap: 4px; }
-    .masthead .frp-nav-menu > li > a { font-size: 11px; padding-inline: 8px; }
+    .masthead .frp-nav-menu > li > a { font-size: 1rem; padding-inline: 8px; }
 }
 
 /* Tablet and mobile */
@@ -675,7 +686,7 @@ html {
     }
     .masthead input.dgwt-wcas-search-input {
         height: 44px !important;
-        font-size: 16px !important;
+        font-size: 1rem !important;
     }
     .dgwt-wcas-suggestions-wrapp {
         max-width: calc(100vw - 32px) !important;
@@ -742,7 +753,7 @@ html {
         border: 0;
         border-left: 3px solid transparent;
         border-radius: 3px;
-        font-size: 15px;
+        font-size: 1rem;
         font-weight: 500;
         text-transform: none;
         white-space: normal;
@@ -774,7 +785,7 @@ html {
     }
     .masthead .frp-nav-menu .menu-item-has-children > .sub-menu { grid-row: 2; }
     .masthead .frp-nav-menu .sub-menu a {
-        font-size: 14px;
+        font-size: 1rem;
         border-bottom: 0;
     }
     .masthead .frp-nav-menu .menu-item-has-children > a {
@@ -794,7 +805,7 @@ html {
         padding: 12px 20px;
         background: var(--e-global-color-b48a944, #FC0F17);
         color: white;
-        font-size: 13px;
+        font-size: 1rem;
         font-weight: 800;
         letter-spacing: .05em;
         text-transform: uppercase;
