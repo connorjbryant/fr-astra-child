@@ -135,7 +135,7 @@ body {
     background: var(--red);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.promo-row a { color: white; }
+.promo-row a { color: white; text-decoration: underline; }
 .promo-row a:hover { opacity: .9; }
 
 /* FiboSearch */
