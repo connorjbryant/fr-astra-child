@@ -4,35 +4,20 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// function check_time(){     
-//     $file_path = get_stylesheet_directory() . '/test.txt';
-//     $two_weeks_ago = strtotime('-14 days');
+// add_action('wp', 'myCookie');
+// function myCookie(){
+//     WC()->session->set('person', 'connor');
 
-//     if (file_exists($file_path)){
-//         if(filemtime($file_path) < $two_weeks_ago){
-//             echo "Old file";
-//         } else {
-//             echo "New file";
-//         }
-//     } else {
-//         echo "File does not exist";
-//     }
+//     $var = WC()->session->get('person');
+
+//     echo $var;
 // }
 
-// add_action('wp', 'meCookie');
-// function meCookie(){
-//     WC()->session->set('message', 'hi');
-
-//     $message = WC()->session->get('message');
-
-//     echo $message;
-// }
-
-// add_action('the_content', 'newthing');
-// function newthing($content){
+// add_action('the_content', 'myAction');
+// function myAction($content){
 //     if(is_singular()){
-//         $new = '<button class="js-start">Click</button><p id="ajax">hello</p>';
+//         $myContent = '<p id="ajax">Hello</p><button class="js-btn">Click</button>';
 //     }
 
-//     return $content . $new;
+//     return $content . $myContent;
 // }

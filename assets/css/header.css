@@ -230,7 +230,7 @@ html {
 .masthead .dgwt-wcas-search-submit svg,
 .masthead .dgwt-wcas-search-submit svg * {
     fill: white !important;
-    stroke: white !important;
+    stroke: none !important;
     color: white !important;
 }
 .masthead .mobile-search-toggle { display: none; }
