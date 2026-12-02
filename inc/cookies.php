@@ -196,3 +196,8 @@ function fr_clear_ymm_cookies_after_order($order_id) {
         }
     }
 }
+
+add_action('woocommerce_before_checkout_form', 'show_ymm_cookies');
+function show_ymm_cookies($checkout){
+    echo '<p>Selected part(s) are compatible with the following: <span><b>' . $_COOKIE['fr_ymm_year'] . '</span>&nbsp;<span>'. $_COOKIE['fr_ymm_make'] . '</span>&nbsp;<span>' . $_COOKIE['fr_ymm_model'] . '</b></span>. Please make sure you chose correctly.</p>';
+}
