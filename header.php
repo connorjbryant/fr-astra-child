@@ -53,14 +53,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 
             <div class="masthead-right">
 
-                <!-- Review ribbon -->
+                <!-- Social media ribbon -->
                 <div class="promo-row">
-                    <a href="https://g.page/r/CcY0XDmyagI7EBM/review"
+                    <?php
+                    if ( function_exists( 'wishlist_get_user_wishlist' ) && is_user_logged_in() ) :
+
+                        $wishlist_count = count( wishlist_get_user_wishlist() );
+
+                        if ( $wishlist_count > 0 ) :
+                            ?>
+                            <a class="header-wishlist-link"
+                                href="<?php echo esc_url( wc_get_account_endpoint_url( 'wishlist' ) ); ?>"
+                                aria-label="My Wishlist">
+
+                                <i class="far fa-heart" aria-hidden="true"></i>
+                                <span class="wishlist-label">My Wishlist</span>
+                                (<?php echo esc_html( $wishlist_count ); ?>)
+
+                            </a>
+                            <?php
+                        endif;
+
+                    endif;
+                    ?>
+                    <span>Follow Us:</span>
+
+                    <a href="https://www.facebook.com/FLXRCK/"
                         target="_blank"
-                        rel="noopener noreferrer">
+                        rel="noopener noreferrer"
+                        aria-label="Follow us on Facebook">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    </a>
 
-                        Happy with our parts? Leave us a review
+                    <a href="https://www.tiktok.com/@flex_rock_performance"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Follow us on TikTok">
+                        <i class="fab fa-tiktok" aria-hidden="true"></i>
+                    </a>
 
+                    <a href="https://www.instagram.com/flex_rock_performance/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Follow us on Instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/@FLEXROCKPERFORMANCE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Follow us on YouTube">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -168,7 +211,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">
 
                     My Account
-                    <span aria-hidden="true"><i class="fas fa-external-link-alt"></i></span>
+                    <span aria-hidden="true"><i class="fas fa-user"></i></span>
 
                 </a>
 

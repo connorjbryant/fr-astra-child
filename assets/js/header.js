@@ -437,4 +437,30 @@ jQuery(function ($) {
 
     });
 
+    /* Header wishlist */
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+
+        const params = new URLSearchParams(settings.data || '');
+        const action = params.get('action');
+
+        if (
+            action !== 'wishlist_get_current' &&
+            action !== 'wishlist_toggle'
+        ) {
+            return;
+        }
+
+        const response = xhr.responseJSON;
+
+        if (!response || !response.success || !response.data) {
+            return;
+        }
+
+        const count = parseInt(response.data.count, 10) || 0;
+
+        $('.header-wishlist-count').text(count);
+        $('.header-wishlist-link').prop('hidden', count === 0);
+
+    });
+
 });
