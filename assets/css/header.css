@@ -940,7 +940,7 @@ html {
         min-height: 50px;
         margin-top: 20px;
         padding: 12px 20px;
-        background: #00a8f6;
+        background: var(--e-global-color-astglobalcolor1, #0066ff);
         color: white;
         font-size: 1rem;
         font-weight: 800;

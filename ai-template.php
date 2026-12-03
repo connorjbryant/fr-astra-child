@@ -43,13 +43,13 @@ $ai_server = esc_url(get_option('fr_ai_server_url'));
 }
 
 .fr-ai__form textarea:focus {
-  border-color: #00a8f6;
+  border-color: var(--e-global-color-astglobalcolor1, #0066ff);
   box-shadow: 0 0 0 3px rgba(0, 168, 246, 0.15);
   outline: none;
 }
 
 .fr-ai__form button {
-  background: linear-gradient(135deg, #000000, #00a8f6);
+  background: linear-gradient(135deg, #000000, #007cb8);
   color: white;
   border: none;
   border-radius: 8px;
