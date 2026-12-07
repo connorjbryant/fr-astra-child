@@ -857,13 +857,13 @@
         }
     });
 
-    $(".js-btn").on("click", function(){
+    $(".js-start").on("click", function(){
         $.ajax({
             url: 'flex-rock.txt',
             success: function(result){
                 $("#ajax").html(result);
             }
-        })
-    });
+        });
+    })
 
 })(jQuery);

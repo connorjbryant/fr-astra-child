@@ -4,20 +4,20 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-add_action('wp', 'connorCookie');
-function connorCookie(){
-    WC()->session->set('woovar', 'bello');
+add_action('wp', 'myMessage');
+function myMessage(){
+    WC()->session->set('message', 'howdy');
 
-    $var = WC()->session->get('woovar');
+    $message = WC()->session->get('message');
 
-    echo $var;
+    echo $message;
 }
 
-add_action('the_content', 'myContent');
-function myContent($content){
+add_action('the_content', 'connorContent');
+function connorContent($content){
     if(is_singular()){
-        $new = '<p id="ajax">Hi</p><button class="js-btn">Click me</button>';
+        $new = '<p id="ajax">sdsdf</p><button class="js-start">Click Me</button>';
     }
 
-    return $new . $content;
+    return $content . $new;
 }

@@ -27,12 +27,16 @@ function conditionally_hide_checkout_fields_js() {
 
                 if (!hasRRR) {
                     tshirtFieldWrapper.hide();
-                    tshirtInput.prop('required', false);
+                    tshirtInput.prop('required', false).val('N/A');
                     tshirtLabel.hide();
                 } else {
                     tshirtFieldWrapper.show();
-                    tshirtInput.prop('required', false);
+                    tshirtInput.prop('required', true);
                     tshirtLabel.show();
+                
+                    if (tshirtInput.val() === 'N/A') {
+                        tshirtInput.val('');
+                    }
                 }
             });
         })(jQuery);
@@ -40,6 +44,26 @@ function conditionally_hide_checkout_fields_js() {
     <?php
 }
 add_action('woocommerce_after_checkout_form', 'conditionally_hide_checkout_fields_js');
+
+/* Set RRR checkout field to N/A when not applicable */
+add_filter('woocommerce_checkout_posted_data', function ($data) {
+
+    if (!WC()->cart) {
+        return $data;
+    }
+
+    foreach (WC()->cart->get_cart() as $cart_item) {
+        $product = $cart_item['data'];
+
+        if (strpos($product->get_sku(), 'RRR') !== false) {
+            return $data;
+        }
+    }
+
+    $data['billing_'] = 'N/A';
+
+    return $data;
+});
 
 // Start WooCommerce session if needed
 add_action('init', function () {

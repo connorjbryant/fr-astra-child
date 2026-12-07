@@ -198,6 +198,25 @@ function fr_clear_ymm_cookies_after_order($order_id) {
 }
 
 add_action('woocommerce_before_checkout_form', 'show_ymm_cookies');
-function show_ymm_cookies($checkout){
-    echo '<p>Selected part(s) are compatible with the following: <span><b>' . $_COOKIE['fr_ymm_year'] . '</span>&nbsp;<span>'. $_COOKIE['fr_ymm_make'] . '</span>&nbsp;<span>' . $_COOKIE['fr_ymm_model'] . '</b></span>. Please make sure you chose correctly.</p>';
+
+add_action('woocommerce_before_checkout_form', 'show_ymm_cookies');
+
+function show_ymm_cookies($checkout) {
+
+    // Do not display the message if YMM cookies are missing or empty
+    if (
+        empty($_COOKIE['fr_ymm_year']) ||
+        empty($_COOKIE['fr_ymm_make']) ||
+        empty($_COOKIE['fr_ymm_model'])
+    ) {
+        return;
+    }
+
+    $year  = esc_html(wp_unslash($_COOKIE['fr_ymm_year']));
+    $make  = esc_html(wp_unslash($_COOKIE['fr_ymm_make']));
+    $model = esc_html(wp_unslash($_COOKIE['fr_ymm_model']));
+
+    echo '<p>You used the following filters today: 
+        <strong>' . $year . ' ' . $make . ' ' . $model . '</strong>. 
+        This is a reminder so you may double check you selected your correct fitment.</p>';
 }
