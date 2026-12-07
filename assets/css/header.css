@@ -640,7 +640,7 @@ html {
     /* Header layout */
     .masthead-top {
         display: grid;
-        grid-template-columns: 48px 1fr auto auto;
+        grid-template-columns: 52px minmax(0, 1fr) 44px 52px;
         grid-template-rows: auto 70px;
         align-items: center;
         width: 100%;
@@ -666,9 +666,9 @@ html {
         grid-column: 1;
         grid-row: 2;
         align-self: center;
-        justify-self: start;
-        width: 44px;
-        height: 44px;
+        justify-self: center;
+        width: 52px;
+        height: 52px;
     }
 
     .masthead .menu-toggle span {
@@ -678,9 +678,12 @@ html {
 
     /* Logo */
     .masthead .logo-panel {
-        grid-column: 2;
+        grid-column: 1 / -1;
         grid-row: 2;
+        justify-self: center;
+        width: 160px;
         padding: 0;
+        min-width: 0;
         justify-content: center;
         background: transparent;
     }
@@ -696,7 +699,8 @@ html {
     }
 
     .masthead .logo-panel img {
-        width: 160px;
+        width: 100%;
+        max-width: none;
         max-height: none;
         height: auto;
     }
@@ -950,6 +954,20 @@ html {
         /* clip-path: polygon(0 20%, 7% 0, 100% 0, 100% 80%, 93% 100%, 0 100%); */
     }
 
+}
+
+@media (max-width: 360px) {
+    .masthead .logo-panel {
+        grid-column: 2;
+        width: 160px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 320px) {
+    .masthead-top {
+        padding-inline: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
