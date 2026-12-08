@@ -112,6 +112,32 @@ html {
     height: auto;
     object-fit: contain;
 }
+/* Expanded logo panel on large desktop screens */
+@media (min-width: 1321px) {
+    .masthead-top {
+        --logo-extension: max(
+            0px,
+            calc((100vw - var(--container-max-width, 1268px)) / 2)
+        );
+    }
+
+    .logo-panel {
+        flex-basis: calc(340px + var(--logo-extension));
+        margin-left: calc(-1 * var(--logo-extension));
+        padding-inline: 24px;
+    }
+
+    .logo-panel img {
+        max-width: 100%;
+        max-height: none;
+        width: 100%;
+        height: auto;
+    }
+
+    .logo-panel a {
+        max-width: 520px;
+    }
+}
 .masthead-right {
     flex: 1;
     min-width: 0;
