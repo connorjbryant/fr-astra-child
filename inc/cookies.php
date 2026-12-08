@@ -198,9 +198,6 @@ function fr_clear_ymm_cookies_after_order($order_id) {
 }
 
 add_action('woocommerce_before_checkout_form', 'show_ymm_cookies');
-
-add_action('woocommerce_before_checkout_form', 'show_ymm_cookies');
-
 function show_ymm_cookies($checkout) {
 
     // Do not display the message if YMM cookies are missing or empty
