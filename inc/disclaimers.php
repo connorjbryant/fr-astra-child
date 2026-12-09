@@ -64,3 +64,44 @@ function fr_september_email_delay_notice($order, $sent_to_admin, $plain_text, $e
     echo '<strong>Sept 23–30 orders may be delayed 1–1½ weeks as we add machining capacity.</strong>';
     echo '</p>';
 }
+
+add_action(
+    'woocommerce_review_order_before_submit',
+    'frp_canada_shipping_disclaimer',
+    10
+);
+
+function frp_canada_shipping_disclaimer() {
+
+    if ( ! WC()->customer || ! WC()->cart ) {
+        return;
+    }
+
+    if ( ! WC()->cart->needs_shipping() ) {
+        return;
+    }
+
+    if ( WC()->customer->get_shipping_country() !== 'CA' ) {
+        return;
+    }
+
+    ?>
+    <div class="frp-canada-disclaimer" role="alert">
+
+        <strong>
+            <i class="fas fa-exclamation-triangle"
+               aria-hidden="true"></i>
+            Important Notice for Canadian Customers
+        </strong>
+
+        <p>
+            Customers are responsible for all applicable
+            import duties, taxes, customs brokerage fees,
+            and any additional charges associated with
+            shipments to Canada. These fees are not included
+            in the purchase price or shipping costs.
+        </p>
+
+    </div>
+    <?php
+}
