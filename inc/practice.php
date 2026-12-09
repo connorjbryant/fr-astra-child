@@ -21,3 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 //     return $new . $content;
 // }
+
+add_filter('the_content', 'connor_message');
+function connor_message($content){
+    if (is_checkout()){
+        $notice = '<p class=woocommerce-info>Connor was here</p>';
+        $content = $notice . $content;
+    }
+    return $content;
+}

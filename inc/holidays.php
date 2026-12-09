@@ -25,7 +25,9 @@ function fr_check_upcoming_holidays(){
     $memorialDay = date('Y-m-d', strtotime('last monday of may'));
     $laborDay = date('Y-m-d', strtotime('first monday of september'));
     $thanksgiving = date('Y-m-d', strtotime('fourth thursday of november'));
+    $christmasEve = date('Y-m-d', strtotime('12/24'));
     $christmas = date('Y-m-d', strtotime('12/25'));
+    $nearChristmas = date('Y-m-d', strtotime('12/28'));
     $newYearsEve = date('Y-m-d', strtotime('12/31'));
 
     $currentDate = wp_date('Y-m-d');
@@ -35,7 +37,9 @@ function fr_check_upcoming_holidays(){
         'Memorial Day'      => $memorialDay,
         'Labor Day'         => $laborDay,
         'Thanksgiving'      => $thanksgiving,
+        'Christmas Eve'     => $christmasEve,
         'Christmas'         => $christmas,
+        'December 28'       => $nearChristmas,
         'New Year\'s Eve'   => $newYearsEve
     ];
 
