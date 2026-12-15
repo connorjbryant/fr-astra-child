@@ -122,6 +122,23 @@ add_filter( 'woocommerce_coupon_is_valid', function ( $valid, $coupon ) {
     return $valid;
 }, 10, 2 );
 
+// Only allow FR Bucks coupons to discount e-gift cards.
+add_filter( 'woocommerce_coupon_get_excluded_product_ids', function ( $excluded_ids, $coupon ) {
+
+    $code = strtolower( $coupon->get_code() );
+
+    // Allow FR Bucks coupons to follow their normal restrictions.
+    if ( strpos( $code, 'fr-bucks' ) === 0 ) {
+        return $excluded_ids;
+    }
+
+    // Exclude e-gift cards from all other coupons.
+    $excluded_ids[] = FR_GIFT_CARD_PRODUCT_ID;
+
+    return array_unique( $excluded_ids );
+
+}, 99, 2 );
+
 /**
  * Create a managed gift-card coupon.
  *

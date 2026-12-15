@@ -56,6 +56,7 @@ require_once FR_CHILD_DIR . 'inc/disclaimers.php';
 require_once FR_CHILD_DIR . 'inc/sales.php';
 require_once FR_CHILD_DIR . 'inc/promos.php';
 require_once FR_CHILD_DIR . 'inc/reviews.php';
+require_once FR_CHILD_DIR . 'inc/checkout-progress.php';
 require_once FR_CHILD_DIR . 'inc/practice.php';
 require_once FR_CHILD_DIR . 'inc/holidays.php';
 

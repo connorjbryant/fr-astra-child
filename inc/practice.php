@@ -4,29 +4,19 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// add_action('wp', 'connorInfo');
-// function connorInfo(){
-//     WC()->session->set('info', 'connor');
+// add_filter('the_title', 'myTitle', 10, 2);
+// function myTitle($title, $id){
+//     if(get_post_type() === 'product'){
+//         $newVal = substr($title, rand(0, 3), rand(4, 7));
+//         $newValSize = strlen($newVal);
+//         $target = 5;
 
-//     $info = WC()->session->get('info');
+//         $matchVal = match(true){
+//             $target <= $newValSize => 'True',
+//             $target > $newValSize => 'False',
+//         };
 
-//     echo $info;
-// }
-
-// add_action('the_content', 'connorMessage');
-// function connorMessage($content){
-//     if(is_singular()){
-//         $new = '<p id="ajax">Test</p><button class="js-btn">Click</button>';
+//         return $matchVal . $newVal;
 //     }
-
-//     return $new . $content;
+//     return $title;
 // }
-
-add_filter('the_content', 'connor_message');
-function connor_message($content){
-    if (is_checkout()){
-        $notice = '<p class=woocommerce-info>Connor was here</p>';
-        $content = $notice . $content;
-    }
-    return $content;
-}

@@ -1,0 +1,110 @@
+/* FR Checkout Progress Bar */
+.fr-checkout-progress {
+    --fr-progress-completed: var(--e-global-color-astglobalcolor3, #181818);
+    --fr-progress-current: var(--e-global-color-astglobalcolor1, #007cb8);
+    --fr-progress-upcoming: var(--e-global-color-astglobalcolor7, #cbd5e1);
+    --fr-progress-white: var(--e-global-color-astglobalcolor5, #ffffff);
+    width: min(100% - 32px, 780px);
+    margin: 0 auto 32px;
+    color: var(--fr-progress-completed);
+}
+.fr-checkout-progress__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.fr-checkout-progress__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: center;
+}
+/* =========================================
+   Tire Track Connecting Lines
+   ========================================= */
+
+.fr-checkout-progress__step::before {
+    position: absolute;
+    z-index: 0;
+    top: 10px;
+    right: 50%;
+    left: -50%;
+    height: 14px;
+    background: var(--fr-progress-upcoming);
+    content: "";
+
+    /* Tire tread pattern */
+    --fr-tire-tread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Cpath d='M0 0H6L12 6H6Z M6 8H12L6 14H0Z' fill='black'/%3E%3C/svg%3E");
+
+    -webkit-mask-image: var(--fr-tire-tread);
+    mask-image: var(--fr-tire-tread);
+
+    -webkit-mask-size: 15px 14px;
+    mask-size: 15px 14px;
+
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.fr-checkout-progress__step:first-child::before {
+    display: none;
+}
+
+.fr-checkout-progress__step--completed::before,
+.fr-checkout-progress__step--current::before {
+    background: var(--fr-progress-completed);
+}
+.fr-checkout-progress__number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 2px solid var(--fr-progress-upcoming);
+    border-radius: 50%;
+    background: var(--fr-progress-white);
+    color: #555;
+    font-size: 14px;
+    font-weight: 700;
+}
+.fr-checkout-progress__step--completed .fr-checkout-progress__number {
+    border-color: var(--fr-progress-completed);
+    background: var(--fr-progress-completed);
+    color: var(--fr-progress-white);
+}
+.fr-checkout-progress__step--current .fr-checkout-progress__number {
+    border-color: var(--fr-progress-current);
+    background: var(--fr-progress-current);
+    color: var(--fr-progress-white);
+    box-shadow: 0 0 0 4px rgb(0 124 184 / 15%);
+}
+.fr-checkout-progress__label {
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    text-decoration: none;
+}
+.fr-checkout-progress__step--completed .fr-checkout-progress__label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.fr-checkout-progress__step--current .fr-checkout-progress__label {
+    color: var(--fr-progress-current);
+    font-weight: 700;
+}
+@media (max-width: 480px) {
+    .fr-checkout-progress {
+        width: calc(100% - 24px);
+        margin-bottom: 24px;
+    }
+    .fr-checkout-progress__label { font-size: 12px; }
+}
