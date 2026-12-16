@@ -186,8 +186,61 @@ if ( ! defined( 'ABSPATH' ) ) {
             </div>
         </div>
 
-        <!-- Announcement bar -->
-        <?php echo do_shortcode('[frp_announcement_bar]'); ?>
+        <!-- Homepage machine shortcuts / announcement bar -->
+        <?php if ( is_front_page() ) : ?>
+
+            <nav class="frp-header-machines"
+                aria-label="<?php esc_attr_e( 'Shop by machine', 'fr-astra-child' ); ?>">
+
+                <div class="frp-header-machines-inner">
+                    <p class="frp-header-machines-title">
+                        <?php esc_html_e( 'Shop by Machine', 'fr-astra-child' ); ?>
+                    </p>
+
+                    <div class="frp-header-machines-grid">
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Polaris"
+                            data-brand="Polaris"
+                            data-click-type="header">Polaris</a>
+
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Can-Am"
+                            data-brand="Can-Am"
+                            data-click-type="header">Can-Am</a>
+
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Kawasaki"
+                            data-brand="Kawasaki"
+                            data-click-type="header">Kawasaki</a>
+
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Honda"
+                            data-brand="Honda"
+                            data-click-type="header">Honda</a>
+
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Jeep"
+                            data-brand="Jeep"
+                            data-click-type="header">Jeep</a>
+
+                        <a class="frp-header-machine-link js-frp-brand-track"
+                            href="https://flexrockperformance.com/parts-search/?pref_make=Segway"
+                            data-brand="Segway"
+                            data-click-type="header">Segway</a>
+                    </div>
+                </div>
+
+            </nav>
+
+            <div class="frp-header-announcement" hidden>
+                <?php echo do_shortcode( '[frp_announcement_bar]' ); ?>
+            </div>
+
+        <?php else : ?>
+
+            <?php echo do_shortcode( '[frp_announcement_bar]' ); ?>
+
+        <?php endif; ?>
 
         <!-- WordPress navigation -->
         <nav id="primary-navigation"

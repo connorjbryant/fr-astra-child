@@ -9,11 +9,15 @@ jQuery(function ($) {
     const $searchToggle = $header.find('.mobile-search-toggle');
     const $searchPanel = $header.find('.header-search-panel');
     const $ajaxSearch = $header.find('.header-ajax-search');
+    const $machines = $header.find('.frp-header-machines');
+    const $announcement = $header.find('.frp-header-announcement');
 
     const mobile = window.matchMedia('(max-width: 980px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let submenuIndex = 0;
+    let pageHeaderHeight = 0;
+    let machineUpdatePending = false;
 
     function duration(ms) {
         return reducedMotion.matches ? 0 : ms;
@@ -30,6 +34,76 @@ jQuery(function ($) {
             '--frp-header-height',
             height + 'px'
         );
+
+        if ($machines.length && $announcement.length) {
+
+            const showingAnnouncement = $header.hasClass('frp-show-announcement');
+
+            // Reserve the expanded header height even after the announcement
+            // replaces the buttons. Changing the page padding during a scroll
+            // would shift the trigger section and could cause repeated toggling.
+            pageHeaderHeight = showingAnnouncement
+                ? height - $announcement[0].getBoundingClientRect().height
+                    + $machines[0].getBoundingClientRect().height
+                : height;
+
+            document.documentElement.style.setProperty(
+                '--frp-page-header-height',
+                pageHeaderHeight + 'px'
+            );
+
+            scheduleMachineShopUpdate();
+
+        }
+
+    }
+
+
+    /* Homepage: switch to the existing announcement at the machine section. */
+
+    function updateMachineShop() {
+
+        const section = document.getElementById('shop-by-machine');
+
+        // Use the expanded header height in both states, plus the 16px
+        // anchor scroll gap and 1px for subpixel rounding.
+        const trigger = $header[0].getBoundingClientRect().top
+            + pageHeaderHeight + 17;
+
+        const showAnnouncement = Boolean(
+            section &&
+            section.getClientRects().length &&
+            window.scrollY > 0 &&
+            section.getBoundingClientRect().top <= trigger
+        );
+
+        if (showAnnouncement === $header.hasClass('frp-show-announcement')) {
+            return;
+        }
+
+        $header.toggleClass('frp-show-announcement', showAnnouncement);
+        $machines
+            .attr('aria-hidden', String(showAnnouncement))
+            .prop('inert', showAnnouncement);
+        $announcement.prop('hidden', !showAnnouncement);
+
+        updateHeaderHeight();
+
+    }
+
+
+    function scheduleMachineShopUpdate() {
+
+        if (!$machines.length || !$announcement.length || machineUpdatePending) {
+            return;
+        }
+
+        machineUpdatePending = true;
+
+        window.requestAnimationFrame(function () {
+            machineUpdatePending = false;
+            updateMachineShop();
+        });
 
     }
 
@@ -417,6 +491,14 @@ jQuery(function ($) {
     updateHeaderHeight();
 
 
+    /* Homepage scroll and history restoration */
+
+    if ($machines.length && $announcement.length) {
+        window.addEventListener('scroll', scheduleMachineShopUpdate, { passive: true });
+        window.addEventListener('pageshow', scheduleMachineShopUpdate);
+    }
+
+
     /* Automatically detect changes to header height */
 
     if (typeof ResizeObserver !== 'undefined') {
@@ -424,6 +506,10 @@ jQuery(function ($) {
         const headerObserver = new ResizeObserver(updateHeaderHeight);
 
         headerObserver.observe($header[0]);
+
+        if ($machines.length) {
+            headerObserver.observe($machines[0]);
+        }
 
     }
 
