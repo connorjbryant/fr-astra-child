@@ -1176,6 +1176,6 @@ html:has(body.admin-bar) {
 
 @media (max-width: 600px) {
     html:has(body.admin-bar) {
-        --frp-admin-offset: 0px;
+        --frp-admin-offset: 46px;
     }
 }
