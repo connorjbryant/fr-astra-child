@@ -2738,9 +2738,9 @@ h1.entry-title {
 }
 
 .hyve-window {
-  z-index: 999 !important;
+  z-index: 9999999 !important
 }
 
 .hyve-bar-close, .hyve-bar-open {
-  z-index: 999 !important;
+  z-index: 9999999 !important
 }
