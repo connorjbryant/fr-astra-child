@@ -1,0 +1,31 @@
+/* Leave product cards, typography and buttons to Astra/WooCommerce. */
+.fr-machine-directory,
+.fr-machine-models {
+    margin-block: 1.5rem;
+}
+
+.fr-machine-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: .625rem 1.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.fr-machine-links a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.fr-machine-catalog {
+    margin-block: 1.5rem;
+}
+
+.fr-machine-catalog .woocommerce-result-count {
+    float: none;
+}
+
+.fr-machine-pagination {
+    clear: both;
+}
